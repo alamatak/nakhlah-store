@@ -403,6 +403,8 @@ select.field{appearance:none;padding-inline-end:32px;background-image:url("data:
 .modal .m-btn{width:100%;margin-top:16px;justify-content:center;height:44px}
 .modal a.m-btn{display:flex;align-items:center;text-decoration:none;gap:8px}
 .modal .m-close{margin-top:8px}
+.modal .m-btn:focus{outline:none}
+.modal .m-btn:focus-visible{outline:2px solid rgba(23,85,63,.35);outline-offset:2px}
 .modal .m-note{font-size:10.5px;color:#A3B1AB;margin-top:12px}
 
 /* ---------------- drawer ---------------- */
