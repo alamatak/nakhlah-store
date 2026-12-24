@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العملاء · متجر النخلة</title>
+<meta name="description" content="لوحة تحكم متجر النخلة — نموذج عرض ببيانات ثابتة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">ن</div>
+      <div>
+        <div class="t1">متجر النخلة</div>
+        <div class="t2">لوحة التحكم</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html" class=""><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg> لوحة التحكم</a>
+      <a href="orders.html" class=""><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg> الطلبات</a>
+      <a href="products.html" class=""><svg viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7z"/><path d="M3 8.5 12 14l9-5.5M12 14v7"/></svg> المنتجات</a>
+      <a href="customers.html" class="active"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.9-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><path d="M16 5.6a3 3 0 0 1 0 5.5M17.6 15c2 .6 3.2 2.4 3.6 5"/></svg> العملاء</a>
+      <a href="reports.html" class=""><svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V4M16 19v-6"/><path d="M3 21h18"/></svg> التقارير</a>
+      <a href="settings.html" class=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 14.6a1.6 1.6 0 0 0 .3 1.8l.1.1a1.9 1.9 0 1 1-2.7 2.7l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5v.2a1.9 1.9 0 1 1-3.8 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a1.9 1.9 0 1 1-2.7-2.7l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a1.9 1.9 0 1 1 0-3.8h.2a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a1.9 1.9 0 1 1 2.7-2.7l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a1.9 1.9 0 1 1 3.8 0v.2a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a1.9 1.9 0 1 1 2.7 2.7l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a1.9 1.9 0 1 1 0 3.8h-.2a1.6 1.6 0 0 0-1.6.8z"/></svg> الإعدادات</a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <div class="side-foot">
+      الإصدار ٢.٤.٠ · آخر تحديث البيانات<br>
+      النهاردة ١٢:٤٠ م
+    </div>
+    <div class="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.6 2.6 0 1 1 3.5 2.4c-.7.3-1.1.9-1.1 1.6v.3"/><path d="M12 17h.01"/></svg> مركز المساعدة</div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">متجر النخلة<span class="sep">/</span><b>العملاء</b></div>
+
+      <div class="search">
+        <span class="s-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg></span>
+        <input id="q" type="text" autocomplete="off" placeholder="ابحث عن طلب، منتج أو عميل...">
+        <div class="results" id="results"></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="bell" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 1 0-12 0c0 6.5-2.6 6.5-2.6 8.5h17.2c0-2-2.6-2-2.6-8.5"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></svg><span class="dot"></span>
+          <div class="menu" id="notes" style="width:250px">
+            <div style="padding:8px 10px 4px;font-size:11px;font-weight:700;color:#9AA9A2">الإشعارات</div>
+            <div style="padding:9px 10px;border-radius:9px;font-size:12px;font-weight:600;color:#22352D">طلب جديد #4824 من نهى سامي<div style="font-size:10.5px;color:#9AA9A2;font-weight:500;margin-top:2px">من ٣ دقايق</div></div>
+            <div style="padding:9px 10px;border-radius:9px;font-size:12px;font-weight:600;color:#22352D">تمر مجدول خلص من المخزن<div style="font-size:10.5px;color:#9AA9A2;font-weight:500;margin-top:2px">من ٢٥ دقيقة</div></div>
+            <div style="padding:9px 10px;border-radius:9px;font-size:12px;font-weight:600;color:#22352D">طلب #4820 خرج مع المندوب<div style="font-size:10.5px;color:#9AA9A2;font-weight:500;margin-top:2px">من ساعة</div></div>
+            <div style="padding:9px 10px;border-radius:9px;font-size:12px;font-weight:600;color:#22352D">تقرير النهاردة جاهز<div style="font-size:10.5px;color:#9AA9A2;font-weight:500;margin-top:2px">من ساعتين</div></div>
+          </div>
+        </button>
+
+        <div class="who" id="who">
+          <div class="avatar">أ</div>
+          <div>
+            <div class="n">أحمد الشريف</div>
+            <div class="r">مدير المتجر</div>
+          </div>
+          <div class="menu" id="whoMenu">
+            <button type="button" data-demo="تعديل الملف الشخصي"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5"/></svg> الملف الشخصي</button>
+            <button type="button" data-demo="تسجيل الخروج"><svg viewBox="0 0 24 24"><path d="M14 12H4"/><path d="m8 8-4 4 4 4"/><path d="M11 4h8a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-8"/></svg> تسجيل خروج</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="page-head">
+        <div>
+          <h1>العملاء</h1>
+          <p>١٤٨ عميل · ٢٣ عميل جديد الشهر ده</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-ghost" type="button" data-demo="تصدير قائمة العملاء">تصدير</button>
+          <button class="btn btn-primary" type="button" data-demo="إضافة عميل جديد">+ إضافة عميل</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <div class="lbl">إجمالي العملاء</div>
+          <div class="val">148</div>
+          <div class="delta"><span class="ar">▲</span> 9 عملاء الشهر ده</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">عملاء جدد</div>
+          <div class="val">23</div>
+          <div class="delta"><span class="ar">▲</span> 6 عن الشهر اللي فات</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">عملاء متكررين</div>
+          <div class="val">61</div>
+          <div class="delta">٤١% من إجمالي الطلبات</div>
+        </div>
+        <div class="card kpi">
+          <div class="lbl">متوسط إنفاق العميل</div>
+          <div class="val">640 <span class="unit">ج.م</span></div>
+          <div class="delta"><span class="ar">▲</span> 4% من الشهر اللي فات</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="searchbox">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="custSearch" type="text" autocomplete="off" placeholder="ابحث باسم العميل...">
+        </div>
+        <select class="field" id="custCity">
+          <option value="all">كل المدن</option>
+          <option value="القاهرة">القاهرة</option>
+          <option value="الجيزة">الجيزة</option>
+          <option value="الإسكندرية">الإسكندرية</option>
+          <option value="المنصورة">المنصورة</option>
+          <option value="أسيوط">أسيوط</option>
+          <option value="طنطا">طنطا</option>
+        </select>
+        <span class="range" id="custRange">عرض ١-٦ من ١٢ عميل</span>
+      </div>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>العميل</th>
+                <th>المدينة</th>
+                <th>عدد الطلبات</th>
+                <th>إجمالي المشتريات</th>
+                <th>آخر طلب</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="pager-row">
+        <div class="pager" id="custPager"></div>
+      </div>
+
+      <footer class="page-foot">
+        <span>متجر النخلة · لوحة التحكم © ٢٠٢٦</span>
+        <span class="left">آخر مراجعة مع المختبر: ١٢:٣٨ م · كل البيانات محلية</span>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="demoOverlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <div class="m-ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.6" rx="7" ry="2.8"/><path d="M5 5.6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/><path d="M5 11.6v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/></svg></div>
+    <h3 id="demoTitle">ده نموذج عرض بس</h3>
+    <p>الصفحة دي شغالة ببيانات ثابتة جوه الملفات، مفيش قاعدة بيانات ولا سيرفر متوصل. الإجراء اللي ضغطت عليه محتاج يكتب في الداتا، فهنا مش هيتنفذ ومفيش أي حاجة هتتغير.</p>
+    <div class="act">الإجراء المطلوب: <b id="demoAction">—</b></div>
+    <button class="btn btn-primary m-btn" id="demoClose" type="button">تمام، قفل الرسالة</button>
+    <div class="m-note">نموذج للعرض فقط · متجر النخلة</div>
+  </div>
+</div>
+
+<div class="drawer-wrap" id="drawerWrap">
+  <div class="scrim"></div>
+  <aside class="drawer" id="drawer"></aside>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
