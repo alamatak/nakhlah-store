@@ -104,6 +104,15 @@
       openDemo(t.getAttribute('data-demo'));
     });
 
+    // أي عنصر عليه data-demo ومش زرار حقيقي يفتح بالمفتاح كمان
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var t = e.target && e.target.closest ? e.target.closest('[data-demo]') : null;
+      if (!t || t.tagName === 'BUTTON' || t.tagName === 'A') return;
+      e.preventDefault();
+      openDemo(t.getAttribute('data-demo'));
+    });
+
     // المودال مقفول على نفسه: مفيش قفل بالخلفية ولا بمفتاح Esc
     overlay.addEventListener('click', function (e) { e.stopPropagation(); });
     document.addEventListener('keydown', function (e) {
@@ -210,7 +219,11 @@
         menu.classList.toggle('open');
       });
       document.addEventListener('click', function () { menu.classList.remove('open'); });
-      menu.addEventListener('click', function (e) { e.stopPropagation(); });
+      menu.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var t = e.target.closest ? e.target.closest('[data-demo]') : null;
+        if (t) { menu.classList.remove('open'); openDemo(t.getAttribute('data-demo')); }
+      });
     }
 
     var bell = q('#bell');
@@ -221,7 +234,11 @@
         notes.classList.toggle('open');
       });
       document.addEventListener('click', function () { notes.classList.remove('open'); });
-      notes.addEventListener('click', function (e) { e.stopPropagation(); });
+      notes.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var t = e.target.closest ? e.target.closest('[data-demo]') : null;
+        if (t) { notes.classList.remove('open'); openDemo(t.getAttribute('data-demo')); }
+      });
     }
   }
 
